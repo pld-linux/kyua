@@ -1,21 +1,21 @@
 Summary:	Testing framework for infrastructure software
 Summary(pl.UTF-8):	Szkielet testów do oprogramowania infrastrukturalnego
 Name:		kyua
-Version:	0.13
-Release:	2
+Version:	0.15.2
+Release:	1
 License:	BSD
 Group:		Development/Tools
-#Source0Download: https://github.com/jmmv/kyua/releases/download
-Source0:	https://github.com/jmmv/kyua/releases/download/kyua-%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	475203c0877ebe739edf8b8dff4606ec
-URL:		https://github.com/jmmv/kyua
-BuildRequires:	libatf-c++-devel >= 0.17
-BuildRequires:	libatf-sh-devel >= 0.15
-BuildRequires:	liblutok-devel >= 0.4
+#Source0Download: https://github.com/freebsd/kyua/releases/download
+Source0:	https://github.com/freebsd/kyua/releases/download/kyua-%{version}/%{name}-%{version}.tar.gz
+# Source0-md5:	b06a1a9c27f69ce0336bb655c04c9efe
+URL:		https://github.com/freebsd/kyua
+BuildRequires:	libatf-c++-devel >= 0.22
+BuildRequires:	libatf-sh-devel >= 0.22
+BuildRequires:	liblutok-devel >= 0.5
 BuildRequires:	libstdc++-devel
 BuildRequires:	pkgconfig
 BuildRequires:	sqlite3-devel >= 3.6.22
-Requires:	liblutok >= 0.4
+Requires:	liblutok >= 0.5
 Requires:	sqlite3 >= 3.6.22
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -67,8 +67,8 @@ Summary:	Runtime tests of the Kyua toolchain
 Summary(pl.UTF-8):	Testy uruchomieniowe narzędzi Kyua
 Group:		Development/Tools
 Requires:	%{name} = %{version}-%{release}
-Requires:	libatf-c++ >= 0.17
-Requires:	libatf-sh >= 0.15
+Requires:	libatf-c++ >= 0.22
+Requires:	libatf-sh >= 0.22
 
 %description tests
 Runtime tests of the Kyua toolchain.
@@ -81,7 +81,7 @@ Testy uruchomieniowe narzędzi Kyua.
 
 %build
 %configure \
-	--with-atf \
+	--enable-atf \
 	--without-doxygen
 
 %{__make} \
@@ -102,7 +102,7 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(644,root,root,755)
-%doc AUTHORS CONTRIBUTORS LICENSE NEWS.md README.md
+%doc AUTHORS CONTRIBUTORS LICENSE NEWS README.md
 %attr(755,root,root) %{_bindir}/kyua
 %{_datadir}/%{name}
 %{_mandir}/man1/kyua.1*
